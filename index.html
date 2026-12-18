@@ -259,7 +259,17 @@
       <sc-for list="{{ current.sections }}" as="sec" hint-placeholder-count="4">
         <div data-reveal style="margin-bottom:40px;">
           <h2 style="font-family:'Saira Condensed',sans-serif;font-weight:400;font-size:24px;letter-spacing:1.5px;text-transform:uppercase;color:#fff;margin-bottom:16px;">{{ sec.heading }}</h2>
-          <p style="font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1.62;color:#ccc;">{{ sec.text }}</p>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1.62;color:#ccc;white-space:pre-line;">{{ sec.text }}</p>
+          <sc-if value="{{ sec.hasBullets }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:12px;margin-top:20px;">
+              <sc-for list="{{ sec.bullets }}" as="b" hint-placeholder-count="0">
+                <div style="display:flex;gap:14px;align-items:baseline;">
+                  <span style="flex:none;font-family:'JetBrains Mono',monospace;font-size:11px;color:#c3d9f3;line-height:1.9;">—</span>
+                  <span style="font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.6;color:#ccc;">{{ b.t }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
         </div>
       </sc-for>
     </div>
@@ -337,7 +347,7 @@
               <button type="submit" style="cursor:pointer;display:inline-flex;align-items:center;height:46px;padding:0 32px;border:1px solid #fff;background:#fff;border-radius:9999px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:2.5px;text-transform:uppercase;color:#000;" style-hover="background:#c3d9f3;border-color:#c3d9f3">{{ contact.buttonLabel }}</button>
               <sc-if value="{{ contact.isError }}" hint-placeholder-val="{{ false }}"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#e8b4b4;">Please complete the required fields.</span></sc-if>
               <sc-if value="{{ contact.isCaptcha }}" hint-placeholder-val="{{ false }}"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#e8b4b4;">Please confirm you're not a robot.</span></sc-if>
-              <sc-if value="{{ contact.isFailed }}" hint-placeholder-val="{{ false }}"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#e8b4b4;">Couldn't send — email <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3b5552585354575a485142544e7b5c565a525715585456">[email&#160;protected]</a>.</span></sc-if>
+              <sc-if value="{{ contact.isFailed }}" hint-placeholder-val="{{ false }}"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#e8b4b4;">Couldn't send — email nicholasjyou@gmail.com.</span></sc-if>
             </div>
           </div>
         </form>
@@ -585,7 +595,7 @@
 
 </div>
 </x-dc>
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/x-dc" data-dc-script>
+<script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
   /* CREDENTIALS — grouped by category. abbr = badge, name = title, sub = issuer. */
   CRED_GROUPS = [
@@ -826,7 +836,13 @@ class Component extends DCLogic {
     // Most-recent featured posts (ARTICLES is ordered newest-first). Tag any
     // article with featured:true to surface it on the homepage — up to 6 show.
     const featured = articles.filter((a) => a.featured).slice(0, 6);
-    const current = r.name === "article" ? articles.find((a) => a.id === r.id) : null;
+    const currentRaw = r.name === "article" ? articles.find((a) => a.id === r.id) : null;
+    // Attach hasBullets so an empty bullet list contributes no vertical space.
+    const current = currentRaw ? Object.assign({}, currentRaw, {
+      sections: (currentRaw.sections || []).map((s) => Object.assign({}, s, {
+        hasBullets: !!(s.bullets && s.bullets.length)
+      }))
+    }) : null;
     const notFound = r.name === "article" && !current;
 
     // Related posts for the article footer (same category first, then recent).

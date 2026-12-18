@@ -16,8 +16,8 @@
 
 backend:
   name: github
-  repo: glitch-nick/nicholasyou
-  branch: main         # change if your default branch isn't "main"
+  repo: glitch-nick/nicholasyou   # owner/repo on GitHub
+  branch: main                    # change if your default branch isn't "main"
 
 # Where image/file uploads are stored and how the site references them.
 media_folder: "assets/uploads"
@@ -64,6 +64,15 @@ collections:
                 fields:
                   - { name: heading, label: "Heading", widget: string }
                   - { name: text, label: "Paragraph", widget: text }
+                  - name: bullets
+                    label: "Bullet points"
+                    label_singular: "Bullet"
+                    widget: list
+                    required: false
+                    summary: "{{fields.t}}"
+                    hint: "Optional. Renders as a dashed list under the paragraph. Leave empty for most sections."
+                    fields:
+                      - { name: t, label: "Bullet", widget: text }
 
   # ------------------------------------------------------------------ MAXIMS
   - name: maxims

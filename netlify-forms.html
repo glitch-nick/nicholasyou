@@ -9,12 +9,13 @@
 <!-- This page exists only so Netlify's build-time form parser registers the
      "contact" form. The live form on the site (rendered by JavaScript) submits
      to it via fetch. Do not link to this page; do not delete it. -->
-<form name="contact" netlify netlify-honeypot="bot-field" hidden>
+<form name="contact" netlify netlify-honeypot="bot-field" data-netlify-recaptcha="true" hidden>
   <input type="text" name="name">
   <input type="email" name="email">
   <input type="text" name="organization">
   <textarea name="message"></textarea>
   <input type="text" name="bot-field">
+  <div data-netlify-recaptcha="true"></div>
 </form>
 </body>
 </html>
